@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,parskip,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Msun}{\ensuremath{M_\odot}}
+\newcommand{\lnB}{\ensuremath{\ln B}}
+\input{numbers}
+\newcommand{\com}[2]{\par\medskip\noindent\textbf{#1}\quad\textit{#2}\par}
+\newcommand{\rep}{\noindent\textbf{Reply.}\ }
+\begin{document}
+\begin{center}{\large\textbf{Response to the referee report on version 1}}\\[4pt]
+Manuscript now titled: \emph{What Little Red Dot Demographics Can and Cannot Say about Black Hole Seeds}\end{center}
+
+We thank the referee for a careful report and for running the code. The main criticism was right. The conclusions of version 1 depended on a mass ceiling that the paper did not discuss. We have rebuilt the growth model, extended the data and the likelihood, and rerun every fit. The central claims have changed. This letter answers each comment in order. All section, figure and table numbers refer to version 2. Changes are marked in \texttt{manuscript\_changes.pdf}; because the results sections were rewritten, much of them appears as new text.
+
+\section*{Summary of changes}
+\begin{enumerate}
+\item Three supply limits replace the ceiling of version 1, and luminosity now follows the mass actually gained (Section 3.3, Table 2).
+\item The likelihood includes the published objects at $z\approx8$ in the luminosity--mass plane, a detection function in both observables in place of the double-counted completeness, a separate completeness for the faintest bins, and the LRD-only halo mass (Sections 2 and 4.1).
+\item \textbf{A change that the referee did not ask for.} When we removed the ceiling as requested, the best Population III fit predicted about 110 LRDs above the brightest bin of the luminosity function at $4.5<z<6.5$ and 75 above the heaviest mass bin at $z\approx8$. The surveys contain none, but the likelihood of version 1, like the one the referee used, did not know this. We now include the empty bins (Section 4.1). They lower the evidence of all models and change some Bayes factors strongly. Table 2 gives the fits without a halo limit both ways.
+\item New fits: radiative efficiencies, rare and intermediate seed densities, wide priors on the visible fraction, evolving LRD fraction, new halo samples, and mock data sets with more realisations, for the Eddington-limited case and without a halo limit.
+\end{enumerate}
+
+\section*{Major comments}
+\com{M1}{The degeneracy is produced by the ceiling $M_{\rm BH}\leq f_{\rm cap}M_{\rm h}$, not by accretion alone.}
+\rep We agree. (a) The fraction of LRDs at the limit is now reported (Section 5.3, Figure 6): \capfivePA, \capfiveDA\ and \capfiveRA\ at $z=5.5$ for Population III, direct collapse and runaway collisions (AGN) and \capfivePE, \capfiveDE\ and \capfiveRE\ (envelope). It is lower than in version 1 because capped black holes are now dimmer. (b) Section 3.3 motivates the limit as a limit on supply and acts on mass and luminosity together: a black hole at the limit gains what halo growth provides, and its luminosity is that of the realised rate. A stricter variant limits the inflow in every step. (c) Table 2 gives all three cases for both engines. The Bayes factors are
+
+\begin{center}\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{2}{c}{DC / Pop III} & \multicolumn{2}{c}{DC / runaway}\\
+ & AGN & envelope & AGN & envelope\\\midrule
+Mass limit (baseline) & \lnBresDPA & \lnBresDPE & \lnBresDRA & \lnBresDRE\\
+Inflow limit & \lnBinflowDPA & \lnBinflowDPE & \lnBinflowDRA & \lnBinflowDRE\\
+No halo limit & \lnBnoneDPA & \lnBnoneDPE & \lnBnoneDRA & \lnBnoneDRE\\
+No halo limit, empty bins ignored & \lnBnoneemptyDPA & \lnBnoneemptyDPE & \lnBnoneemptyDRA & \lnBnoneemptyDRE\\\bottomrule
+\end{tabular}\end{center}
+
+``No halo limit'' keeps the baryon content of the halo as a bound, $\log f_{\rm cap}=-0.8$, as in the referee's test. For the envelope engine we confirm the referee's finding, and more strongly. For the AGN engine our value for Population III is smaller than the referee's $+3.8$: we find no clear preference (\lnBnoneDPA). The empty bins are not the reason, since without them the value is \lnBnoneemptyDPA. The growth model, the detection function, the single objects and the clustering mass have all changed since version 1, and Population III can now fit about as well as direct collapse for this engine. The same holds for runaway collisions (\lnBnoneDRA). The evidence still falls when the limit is removed, as the referee found, so the data prefer regulation by the halo. (d) Sections 5.2, 5.3 and 7.2, the title, the abstract and the conclusions are rewritten accordingly. (e) The forecasts are redone (Section 6).
+
+\com{M2}{The Eddington-limited result is conditional on $\epsilon=0.1$.}
+\rep Figure 8(b) and Table 2 now show fits with $\epsilon=0.057$, 0.3 and free between these values. The referee was right to ask. For $\epsilon=0.057$, $\lnB$ over Population III falls to \lnBepslowDPA\ (AGN) and \lnBepslowDPE\ (envelope), for free $\epsilon$ it is \lnBeddfreeDPA\ and \lnBeddfreeDPE, and for $\epsilon=0.3$ light seeds cannot reproduce the data at all. The AGN result under the Eddington limit is therefore decisive only for $\epsilon\gtrsim0.1$, and the text now says so. A second set of random histories for all Eddington-limited fits gives $\lnB=\lnBeddrepDPA$ and \lnBeddrepDPE\ against \lnBeddDPA\ and \lnBeddDPE. We also calibrated these values with mock data. When Population III is true under the Eddington limit, \lnB\ still favours direct collapse in most mocks, with a median of 5.2 and a maximum of 8.7 (AGN, 15 mocks) and a median of 2.4 and a maximum of 7.5 (envelope, 15 mocks), because light seeds then need a small corner of the prior. The values from the real data lie above all of them, but for dusty AGN only just. We have therefore weakened the statement in the abstract, Section 5.4 and the conclusions. The abstract and conclusions state the assumed efficiency.
+
+\com{M3}{The seed-density bound is presented as counting, but most of it comes from priors.}
+\rep We agree and have withdrawn the bound of $10^{-2.3}$\,Mpc$^{-3}$ and the phrases the referee quotes. Section 5.5 now states that counting alone gives $n_{\rm seed}\gtrsim n_{\rm LRD}/(f_{\rm duty}f_{\rm LRD})$, reports the correlation with the visible fraction (\corrDA\ and \corrDE\ for direct collapse), and shows the density as a function of $f_{\rm duty}f_{\rm LRD}$ for all three channels, from new fits with priors down to $10^{-4}$ on both factors (Figure 9). With the wide priors, the 5th percentile of $\log n_{\rm seed}$ for direct collapse moves from \nlowDA\ to \nlowwideDA\ (AGN) and from \nlowDE\ to \nlowwideDE\ (envelope), which confirms that priors set it. We ran the interval the referee proposes, $10^{-4}$--$10^{-2}$\,Mpc$^{-3}$: $\ln Z$ changes by \dmidA\ (AGN) and \dmidE\ (envelope), and \deddmidA\ and \deddmidE\ with the Eddington limit. The corresponding \lnB\ over Population III is \lnBmidDPA\ and \lnBmidDPE, quoted next to the baseline value. The text says that our baseline direct-collapse model assumes more heavy seeds than most formation calculations predict. Section 7.1 discusses Jeon et al.\ directly. The title no longer speaks of the number of seeds.
+
+\com{M4}{The halo mass is not reproduced, and the choice of the measurement needs a defence.}
+\rep The baseline now uses the LRD-only mass of Zhang et al., with its asymmetric error; the value of Lin et al. is a variant (Table 3). The model mass is computed as observers do, from the abundance-weighted bias of model LRDs (Section 2.4). It exceeds the mean $\log M_{\rm h}$ by \mheffshift\ dex. The effective masses are \mhefffivePA, \mhefffiveDA\ and \mhefffiveRA\ (AGN), within the published error, and the median penalty on $\ln\mathcal{L}$ is at most \hostmax. The text says that all channels fall short of the broad-line AGN value. A variant extends the prior to $\log M_{\rm on}<11.5$; the evidence changes by between \dmonmin\ and \dmonmax, so there is no preference for higher thresholds.
+
+\com{M5}{The noise threshold on \lnB\ is not established.}
+\rep We replaced the six mocks by ten per truth and engine for the main pair, 15 (Population III) and five (direct collapse) per engine for the Eddington-limited case, and 20 without a halo limit (Figure 2a and Section 4.3). When direct collapse is true, \lnB\ over Population III has a median of $-0.3$ (AGN) and 1.6 (envelope), and when Population III is true $-1.4$ and $-0.7$. The scatter is 1.2--2.0, and the wrong channel is preferred by up to 3.1. We now call $|\lnB|<3$ uninformative and judge the results against these distributions rather than a fixed noise of 2. Coverage is now tested with truths drawn from the prior (Figure 2b): the 68 and 95 per cent intervals contain the truth in 60 and 90 per cent of the cases (40 mocks, 14 parameters), so they are somewhat too narrow. Section 4.3 says this. Changing the prior range of $p_{\rm seed}$ by 1 dex: with the wide fits we can compute this for any interval. Raising the upper edge of the prior on $\log p_{\rm seed}$ of direct collapse by 1 dex changes \lnB\ over Population III by about +1.0 (AGN) and +0.5 (envelope). With the same range, $-4<\log p_{\rm seed}<0$, for all channels it is 0.8 and 1.3. Both changes are smaller than the scatter in the mocks.
+
+\com{M6}{Selection, contamination and completeness are inconsistent between sections.}
+\rep (i) The Kokorev variant allows $f_{\rm cont}$ up to 0.7. (ii) The bins at $\log\lambda L_{5100}=42.75$ have their own completeness factor $f_{\rm faint}$ (Table 1), and a variant drops them. (iii) We no longer multiply by $C$ and cut in luminosity. Equation (1) describes the detection as a function of luminosity and line width, calibrated so that its average over $0.03<f_{\rm Edd}<1$ returns the published completeness; the model applies it object by object, also outside that range. Using the old treatment instead changes $\ln Z$ by \selA\ to \selB\ and \lnB\ by less than \selC. (iv) Overlap: the mass function at $z<6$ comes from other fields than the luminosity functions, and one of the 20 objects at $z\approx8$ lies in GOODS-S, so the shared fraction is a few per cent (Section 4.1).
+
+\com{M7}{The model is not confronted with observed Eddington ratios.}
+\rep This comment improved the paper most. We reconstructed $\lambda L_{5100}$ and the virial mass of the published objects from the table of Taylor et al.\ and recover their masses to 0.01 dex. The 19 unlensed objects have a median apparent ratio of 0.17, and a mean of 0.19, or 0.22 when weighted by completeness. We could not reproduce the value of 0.08 quoted in the text of that paper from its table. (a) Figure 4 compares model and objects in the luminosity--mass plane. (b) The objects are part of the likelihood (Equation 6), conditional on their masses so that the mass function is not used twice. (c) The mean apparent ratio of the model LRDs at $z\approx8$ lies between $10^{-0.60}$ and $10^{-0.71}$ for the six models, against $10^{-0.72}$ for the objects, and 1--3 per cent of the model LRDs exceed unity (Section 5.1). Leaving the objects out of the likelihood is a variant in Table 3. The comparison also made clear that most model LRDs accrete above the Eddington rate while they are seen (fractions of \fsupmin--\fsupmax). Section 7.3 explains why their apparent ratios are low nevertheless: the luminosity saturates, dust attenuates the optical light, or the virial mass is too high.
+
+\com{M8}{The $z\approx9.5$ shortfall and the forecast.}
+\rep We agree that a constant LRD fraction made the forecast for $z>10$ look better than it is. New fits with $\log f_{\rm LRD}$ linear in redshift (slope between $-0.5$ and 0.5 per unit $z$) change $\ln Z$ by between \devolvemin\ and \devolvemax\ (Table 3), but they do not remove the shortfall in the brightest bin at $z\approx9.5$, which the text now reports (0.6--0.8 dex, one bin with few objects). The forecast is redone with the new model, both with a constant and with an evolving fraction. Counts at $z>10$ now add at most 0.1 to \lnB, and we have withdrawn the recommendation based on them. For envelopes the best measurements are deeper mass functions. For dusty AGN no single measurement is decisive, and only the combination of several would separate direct collapse from the light channels.
+
+\com{M9}{What is new.}
+\rep The introduction now says which results are already published and lists what we add: the evidence comparison under two engines, its dependence on the two physical limits on growth, the calibration with mock data, and the forecast. Section 7.1 repeats this, and both the text and Table 4 give the caveat of Jeon et al.\ that light seeds are not ruled out.
+
+\section*{Minor comments}
+\begin{enumerate}
+\item The mass bin that contains $M_{\rm on}$ is now weighted by the part above it, so the likelihood has no steps. The grid has 36 masses. A grid of 60 masses with 250 histories changes $\ln Z$ by at most \finemax\ (Table 3).
+\item The minimum of one site is described in Section 3.1. Without it, $\ln Z$ changes by at most \nominmax.
+\item We ran 40,000 steps instead of 2000 and now give the autocorrelation times (Section 4.2): 42 of them for direct collapse, whose medians agree with the nested sampler within 0.8$\sigma$, but only 13 for Population III, whose posterior has two modes. The latter is not a valid check and we say so. We tested the nested sampler in another way, by repeating the main fits with random walks more than four times longer. The evidences change by at most \shortmax\ in the baseline and mostly by less than \shortall\ elsewhere, but one short run had missed a solution, and its evidence rose by 5.4 (runaway seeds, AGN engine, no halo limit). The conclusions now rest on long runs, and the notes to the tables mark the rows that do not.
+\item Corrected to 11.06 throughout.
+\item Section 2.4 says that the Lin et al.\ mass comes from matched H$\alpha$ emitters and discusses five other clustering or abundance results.
+\item The range came from Section 3.2.4 of Rinaldi et al., which compares several published criteria with their parent sample. The citation now names the section and the sentence speaks of different criteria.
+\item Every Bayes factor now names the two channels, and tables use one sign convention.
+\item The form of the likelihood is given in Equation (4), with the reason why non-integer counts are allowed. Rounded counts change \lnB\ by at most \intmax.
+\item The time above Eddington now counts realised growth only.
+\item The truncation is in Table 1 and in Section 3.2.
+\item Tables 2 and 3 list $\ln Z$ and the maximum $\ln\mathcal{L}$ of every fit. Formal sampler errors are 0.2--0.35 for all. The notes state these and the larger differences found with longer random walks. The values for rare seeds are in Section 5.5.
+\item Figure 2(a) is redrawn, with each block labelled.
+\item Figure 3 has a new row with the ratios to direct collapse.
+\item The diamonds are explained in the legend of Figure 6, and the Zhang et al.\ value is shown.
+\item Done (Table 4).
+\item Removed from the conclusions. Section 2.5 gives the uncertainties.
+\item The first author of Roberts et al.\ is corrected. Pizzati, Wang and Ma (cutoff) are now cited where they matter; the other unused entries are removed.
+\item Section 7.4 says that the values come from arXiv versions. We could not access the journal version of Kokorev et al.\ to compare the tables.
+\item The README maps each table and figure to a script. Author, affiliation, funding and repository remain marked placeholders and will be completed by the author before submission.
+\end{enumerate}
+
+\section*{A correction of our own}
+Version 1 assumed the detection completeness of the $3.5<z<6$ sample. We now use the values in Table 6 of Taylor et al.\ and the 700\,km\,s$^{-1}$ width limit of that sample.
+\end{document}

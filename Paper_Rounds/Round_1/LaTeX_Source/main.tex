@@ -1,0 +1,279 @@
+\documentclass[twocolumn]{aastex631}
+\usepackage{amsmath,booktabs}
+\newcommand{\Msun}{\ensuremath{M_\odot}}
+\newcommand{\Mbh}{\ensuremath{M_{\rm BH}}}
+\newcommand{\Mh}{\ensuremath{M_{\rm h}}}
+\newcommand{\Lopt}{\ensuremath{\lambda L_{5100}}}
+\newcommand{\Lbol}{\ensuremath{L_{\rm bol}}}
+\newcommand{\lnB}{\ensuremath{\ln B}}
+\input{numbers}
+\shorttitle{Little Red Dots and black hole seeds}
+\shortauthors{[Author]}
+\begin{document}
+\title{Little Red Dots Constrain the Number of Black Hole Seeds but Not Their Origin}
+\author{[Author name to be completed]}
+\affiliation{[Affiliation to be completed]}
+\begin{abstract}
+Little Red Dots (LRDs) are abundant in the first 1.5 Gyr, and several studies have used them to argue for particular origins of supermassive black holes. We test whether present data support this for three seed channels: Population III remnants, direct collapse and runaway stellar collisions. One stochastic growth model, applied to all channels, is fitted to optical luminosity functions at $4.5<z<10.5$, broad-line mass functions at $3.5<z<9.5$ and a host halo mass. Completeness, contamination and virial scatter enter the likelihood, and LRDs are treated either as dusty active galactic nuclei (AGN) or as black holes in dense gas envelopes. All channels reproduce the data. Between direct collapse and Population III seeds the log Bayes factor is $\lnB=\lnBbaseDPA$ (AGN) and \lnBbaseDPE\ (envelope), which is inconclusive. Runaway collisions are mildly disfavoured, but only through the halo mass and the assumed formation threshold. The channels become separable if accretion never exceeds the Eddington rate: direct collapse is then preferred over Population III seeds by $\lnB\approx10$ in both interpretations, but only by \lnBcapfourDPA--\lnBcapfourDPE\ if four times that rate is allowed. What the data do constrain is the number of seeds. Heavy seeds must be more common than about $10^{-2.3}$ per comoving Mpc$^3$, which rules out direct collapse as rare as predicted for strong Lyman--Werner irradiation alone. Fits to simulated data show that noise alone shifts $\lnB$ by up to about 2, so preferences of that size carry no weight. More LRD counts at $z>10$ would add little ($\lnB<0.5$ for $10^4$\,arcmin$^2$). Accretion rates, mass functions below $10^{6.5}\,\Msun$ and halo masses carry most of the missing information.
+\end{abstract}
+\keywords{Supermassive black holes (1663) --- Active galactic nuclei (16) --- High-redshift galaxies (734) --- Luminosity function (942) --- Bayesian statistics (1900)}
+
+\section{Introduction} \label{sec:intro}
+The James Webb Space Telescope (JWST) has revealed a population of compact sources with blue rest-frame ultraviolet and red rest-frame optical continua, the ``Little Red Dots'' \citep[LRDs;][]{Labbe2023,Matthee2024,Greene2024,Kocevski2025}. Most have broad Balmer lines \citep{Greene2024,Hviding2025}, which suggests accreting black holes, and they outnumber the ultraviolet-selected quasars of the same epoch by a large factor \citep{Kokorev2024,Akins2025}. If the standard virial calibrations hold, they host black holes of $10^{6}$--$10^{8}\,\Msun$ less than 1.5 Gyr after the Big Bang \citep{Harikane2023,Maiolino2024,Taylor2026}.
+
+Such early black holes bear on the origin of supermassive black holes. Three formation channels are usually considered \citep{Inayoshi2020,Volonteri2021}: remnants of Population III stars with 10--$10^3\,\Msun$ \citep{Hirano2014}; direct collapse of metal-poor gas in atomic-cooling halos, with $10^4$--$10^6\,\Msun$ \citep{Bromm2003,Begelman2006,Regan2009}; and runaway stellar collisions in dense clusters, with $10^{2.5}$--$10^{4.5}\,\Msun$ \citep{PortegiesZwart2002,Devecchi2009}. Lighter seeds need longer or faster growth, so the abundance and the masses of early black holes carry information on the channel.
+
+Several groups have used LRDs in this way, with conclusions that differ. \citet{Jeon2026} compared direct-collapse and light seeds with LRD counts in a semi-analytic model and found that heavy seeds match the counts and mass functions, whereas (super-)Eddington light seeds overproduce them at $z\sim5$. \citet{Taylor2026} measured the mass function of broad-line LRDs at $7<z<9.5$ and argued for heavy seeds or super-Eddington growth. \citet{Pacucci2025} proposed that LRDs are sites of runaway collisions. \citet{Bhatt2026} fitted light, heavy and primordial seeds to individual black holes on merger trees and found mass functions that are degenerate at $7.5\leq z\leq9.5$. \citet{Urrutia2026} fitted merger-driven growth in envelopes to quasars and LRDs and favoured abundant light seeds. \citet{Roberts2026}, \citet{LaChance2026}, \citet{Dayal2026}, and \citet{Chon2026} explored related questions with semi-analytic models and simulations, and \citet{Schneider2023}, \citet{Natarajan2023} and \citet{Trinca2026} did so for the first JWST black holes in general.
+
+These studies rest on black hole masses and bolometric luminosities whose meaning is now in dispute. In the first picture, LRDs are dust-reddened active galactic nuclei (AGN), and standard bolometric corrections and virial masses apply \citep{Greene2024,Kocevski2025}. In the second, the black hole is wrapped in dense gas that reprocesses its light into a cool, optically bright continuum \citep{InayoshiMaiolino2025,Naidu2026,deGraaff2025ruby,Kido2025,Liu2025}. The bolometric luminosity then falls by an order of magnitude or more \citep{Greene2026,Umeda2026}, and if electron scattering broadens the lines, the masses fall by up to two \citep{Rusakov2026,Sun2026}. The evidence does not point one way: a direct mass measurement in one lensed LRD supports the virial scale \citep{Juodzbalis2026}, and a variable LRD appears to host a black hole of $\sim10^9\,\Msun$ \citep{Singha2026}. The census itself is also uncertain, because different selections recover between about 15 and 60 per cent of the same parent sample \citep{Rinaldi2026}, and brown dwarfs and line emitters contaminate colour-selected samples \citep{Kokorev2024,PerezGonzalez2024}.
+
+In this paper we ask whether present LRD data can tell the seed channels apart once these uncertainties are carried through the inference. Three features distinguish our work from the studies above. (i) We compare three channels, including runaway collisions, within one growth model, so that differences in the result come from the seeds and not from the accretion recipe. (ii) We fit observed quantities, namely optical luminosities that are not corrected for dust and virial masses with their completeness, and we treat the nature of LRDs as two alternative ``engine'' models that map black holes to these observables. (iii) We test the inference itself with simulated data sets for which the true channel is known, and we use the posteriors to forecast which measurements would add information.
+
+Section~\ref{sec:data} describes the data and our own test of LRD colour selection. Section~\ref{sec:model} presents the model and Section~\ref{sec:inference} the inference. Results are in Section~\ref{sec:results}, forecasts in Section~\ref{sec:forecast}, and a discussion in Section~\ref{sec:discussion}. We use the \citet{Planck2020} cosmology. Densities are comoving, $\log$ is base 10, masses are in $\Msun$, and luminosities are in erg\,s$^{-1}$.
+
+\section{Data} \label{sec:data}
+\subsection{Optical luminosity functions}
+Our main data are the rest-frame optical luminosity functions of LRDs from \citet[][their Table 2]{Rinaldi2026}, measured for 412 sources in 349.6\,arcmin$^2$ of the JADES fields. We use the bins at $4.5<z<6.5$, $6.5<z<8.5$ and $8.5<z<10.5$, which we evaluate at $z=5.5$, 7.5 and 9.5: 14 points with $42.75\leq\log\Lopt\leq44.75$ in steps of 0.5 dex. This selection was designed to include sources that classical colour cuts miss, and the luminosities are observed values without a dust correction. For three points the published lower error reaches zero density.
+
+As an alternative we use the bolometric luminosity functions of \citet[][their Table 2]{Kokorev2024} from 640\,arcmin$^2$ at $4.5<z<6.5$ and $6.5<z<8.5$. These assume a dusty AGN, with a mean attenuation $A_V\approx1.6$, so we shift them back to an observed optical luminosity with $\log(\Lbol/\Lopt)=1.65$ and allow an extra scatter of 0.25 dex.
+
+\subsection{Black hole mass functions}
+\citet{Taylor2026} give mass functions of broad-line LRDs at $7<z<9.5$ (their Table 2; 20 objects) and $3.5<z<6$ (their Table 6). For each 0.5 dex bin in $6\leq\log M_{\rm vir}\leq8.5$ they list the density $\Phi$, the number of objects $N$ and the completeness $C$, which falls from about 0.35 at $10^{8.25}$ to 0.02--0.04 at $10^{6.25}$. We fit $N$ rather than $\Phi$. The model prediction is $\Phi_{\rm mod}\,V\,\Delta\log M\,C$, where $V=9.30\times10^{6}$\,Mpc$^3$ for the upper redshift range is the published volume and $V=2.49\times10^{6}$\,Mpc$^3$ for the lower range is what the published $\Phi$, $N$ and $C$ imply. $N$ is not an integer because each object's mass uncertainty is spread over bins. Our formalism treats these fractional numbers as counts, which is an approximation. We evaluate the model at $z=8$ and $z=4.75$ and count only model LRDs brighter than $\log\Lopt=42.8$, near the faint end of the spectroscopic sample.
+
+\subsection{Host halo mass}
+From the cross-correlation of low-luminosity broad-line AGN, many of them LRDs, with galaxies, \citet{Lin2026} derive a characteristic $\log\Mh\approx11.05$ at $5<z<6$, and \citet{Arita2025} find $11.5\pm0.2$ from another sample, while LRDs themselves appear to cluster more weakly: \citet{Carranza2025} infer a lower limit near $10^{10.1}\,\Msun$, and \citet{ZhangC2026} find $\log\Mh=10.36^{+0.41}_{-0.70}$ at $5<z<6$ from 33 spectroscopic LRDs. The disagreement is not settled, and we therefore also report fits with the last value (error 0.55 dex) in place of the first. We compare the model mean of $\log\Mh$ at $z=5.5$ with $11.06\pm0.5$. The error is wider than the one published, to allow for this disagreement and for the difference between the AGN samples and LRDs.
+
+\subsection{A test of LRD colour selection} \label{sec:calib}
+To see how far colour-selected samples can be trusted, we made our own test with public spectra. We took version 4.4 of the merged NIRSpec table of the DAWN JWST Archive \citep{Heintz2025,deGraaff2025rubies,Valentino2025}, which joins spectra, redshifts and NIRCam photometry. We selected PRISM spectra with a robust redshift grade, a photometric match within 0\farcs3, F444W$<27.7$ and a signal-to-noise ratio above 14 in F444W (8053 objects). To these we applied the colour cuts of \citet{Greene2024} and \citet{Kokorev2024} with a half-light radius below 3 pixels as a proxy for their compactness cut. This leaves 127 candidates.
+
+We then measured, from synthetic rest-frame bands of the same spectra, the slope $\beta_{\rm UV}$ ($f_\lambda\propto\lambda^\beta$, 1700--2800\,\AA) and an optical slope $\beta_{\rm opt}$ ($B$ to $i$ at $z<6$, $B$ to $V$ above). We call a source V-shaped if $\beta_{\rm UV}<-0.37$ and $\beta_{\rm opt}>0$, following \citet{Kocevski2025}, and we also use a looser limit $\beta_{\rm opt}>-0.5$.
+
+Figure~\ref{fig:calib} shows the result. Eight of the 127 candidates are stars or have no measured extragalactic redshift, and 23 lie at $z<4$. At $4.5<z<6.5$ only 13 of 44 candidates are V-shaped by the strict definition and 24 by the loose one, a purity of 0.30 or 0.55. At $6.5<z<8.5$ the purity is 0.68 or 0.75. The cuts recover 13 of 22 (0.59) and 19 of 21 (0.90) of the compact V-shaped sources in the two ranges. These numbers have limits. The spectroscopic targets were partly chosen for their red colours, the bands contain emission lines, and the $z>6$ slope uses the $V$ band, which [\ion{O}{3}] can enhance. We therefore do not use them as a correction. They show that contamination of tens of per cent and incompleteness of a factor of up to about two are realistic for pure colour selection, and they motivate the broad nuisance parameters in Section~\ref{sec:params}.
+
+\begin{figure*}
+\centering\includegraphics[width=0.95\textwidth]{figures/fig1_calibration.pdf}
+\caption{Colour cuts for Little Red Dots tested against spectra. (a) Continuum slopes measured from PRISM spectra of compact sources at $4.5<z<8.5$. Filled symbols pass the colour cuts, and open symbols are strictly V-shaped sources that the cuts miss. The shaded region is the strict V-shape definition, and the dotted line shows the looser limit. (b) Purity (fraction of selected sources that are V-shaped) and completeness (fraction of V-shaped sources that are selected), with 68 per cent binomial intervals.}
+\label{fig:calib}
+\end{figure*}
+
+\section{Model} \label{sec:model}
+\subsection{Halos and seeds}
+Halo abundances follow the \citet{ShethTormen1999} mass function computed with \textsc{colossus} \citep{Diemer2018}. We sample 26 halo masses in $8\leq\log\Mh\leq12.6$ at each redshift with 120 realisations each. The mass of the main progenitor follows the median accretion rate of \citet{Fakhouri2010},
+\begin{equation}
+\dot{M}=25.3\,\Msun\,{\rm yr}^{-1}\left(\frac{\Mh}{10^{12}\Msun}\right)^{1.1}(1+1.65z)\,E(z),
+\end{equation}
+where $E(z)=H(z)/H_0$, and each realisation multiplies this rate by a constant drawn from a log-normal distribution with a scatter of 0.2 dex.
+
+A seed can form when a progenitor halo crosses a threshold mass within a redshift window. The channels differ only in these numbers and in the seed mass prior (Table~\ref{tab:params}): $10^6\,\Msun$ at $15<z<30$ for Population III remnants; the atomic-cooling mass $10^{7.5}[(1+z)/11]^{-1.5}\,\Msun$ at $10<z<25$ for direct collapse; and $10^{8.5}\,\Msun$ at $6<z<20$ for runaway collisions. The seeding time is when the main progenitor first satisfies both conditions. A halo descends from many such progenitors. We compute their mean number $N_{\rm prog}$ from the extended Press--Schechter conditional mass function \citep{LaceyCole1993}, take its maximum over the window, and set the occupation fraction to
+\begin{equation}
+f_{\rm occ}=1-\exp(-p_{\rm seed}N_{\rm prog}),
+\end{equation}
+where $p_{\rm seed}$ is the probability that one site forms a seed. Seed masses scatter by 0.3 dex around $M_{\rm seed}$. We neglect black hole mergers, so the model has one black hole per occupied halo.
+
+\subsection{Growth}
+The accretion rate in Eddington units, $\dot m=\dot M_{\rm BH}/\dot M_{\rm Edd}$ with $\dot M_{\rm Edd}=L_{\rm Edd}/(0.1c^2)$, follows a log-normal distribution with median $10^\mu$ and scatter $\sigma$, truncated at $\log\dot m=1.5$. Mass grows with an e-folding time of $50\,{\rm Myr}/\dot m$. Successive values, in steps of 10\,Myr, are correlated through a first-order autoregressive process with a correlation time $t_{\rm corr}$. This matters because independent draws would average out over the hundreds of Myr available, and every black hole would grow alike. The black hole accretes only during a fraction $f_{\rm duty}$ of the time, set by a second process with the same correlation time. Since only active black holes are observed, we condition each history on being active at the epoch of observation and weight it by $f_{\rm duty}$.
+
+Accretion starts only once the halo exceeds a mass $M_{\rm on}$, which mimics the suppression of black hole growth in shallow potential wells, and $\Mbh$ may not exceed $f_{\rm cap}\Mh$. The luminosity follows the slim-disc form \citep{Watarai2000}, $L/L_{\rm Edd}=\dot m$ for $\dot m\leq2$ and $2[1+\ln(\dot m/2)]$ above.
+
+\subsection{From black holes to LRDs: two engines} \label{sec:engine}
+A fraction $f_{\rm LRD}$ of active black holes appears as LRDs. Their observed optical luminosity and virial mass are
+\begin{align}
+\log\Lopt &=\log\Lbol-k_L+\mathcal{N}(0,0.3),\\
+\log M_{\rm vir} &=\log\Mbh+\Delta\log M+\mathcal{N}(0,0.4).
+\end{align}
+The two engines are two priors on $k_L$ and $\Delta\log M$. For a \emph{dusty AGN}, $k_L=1.65\pm0.3$, which combines a bolometric correction of 9 and $A_V\approx1.6$, and $\Delta\log M=0\pm0.3$, the usual virial uncertainty. For a \emph{black hole envelope}, $k_L=0.80\pm0.2$, from corrections of 4.4--5.4 \citep{Umeda2026,Greene2026} and little dust, and $\Delta\log M$ is uniform in 0.5--2, the range suggested by electron-scattering corrections \citep{Rusakov2026}. We also run a \emph{free} engine with uniform priors that span both. The 0.4 dex scatter of virial masses is applied to the steep model mass function, so that Eddington bias is included.
+
+\subsection{Parameters and priors} \label{sec:params}
+Table~\ref{tab:params} lists the 13 free parameters. The luminosity function is multiplied by $f_{\rm sel}/(1-f_{\rm cont})$, where $f_{\rm sel}$ is the residual completeness and $f_{\rm cont}$ the contamination. For the \citet{Kokorev2024} data we use $0.1<f_{\rm sel}<0.6$, because \citet{Rinaldi2026} find that comparable cuts recover a minority of their sources. The mass functions carry the published completeness, so only $f_{\rm LRD}$ multiplies them. The priors on accretion are deliberately broad and the same for every channel. The evidence therefore penalises a channel only if it needs a small part of that common volume.
+
+\begin{deluxetable*}{llll}
+\tablecaption{Model parameters and priors \label{tab:params}}
+\tablehead{\colhead{Parameter} & \colhead{Prior} & \colhead{Unit} & \colhead{Meaning}}
+\startdata
+$\log M_{\rm seed}$ & PopIII $U(1,3)$ & \Msun & median seed mass \\
+ & DC $U(4,6)$ & & \\
+ & RC $U(2.5,4.5)$ & & \\
+$\log p_{\rm seed}$ & PopIII, RC $U(-4,0)$ & & seeds per site \\
+ & DC $U(-6,-1)$ & & \\
+$\mu$ & $U(-2,1)$ & & median $\log\dot m$ \\
+$\sigma$ & $U(0.1,1)$ & dex & scatter of $\log\dot m$ \\
+$\log f_{\rm duty}$ & $U(-2,0)$ & & active fraction of time \\
+$\log t_{\rm corr}$ & $U(1,2.5)$ & Myr & correlation time \\
+$\log M_{\rm on}$ & $U(6,10.5)$ & \Msun & halo mass where growth starts \\
+$\log f_{\rm cap}$ & $U(-4.5,-1.5)$ & & maximum $\Mbh/\Mh$ \\
+$\log f_{\rm LRD}$ & $U(-2.5,0)$ & & active black holes seen as LRDs \\
+$f_{\rm sel}$ & $U(0.5,1)$ & & residual completeness \\
+$f_{\rm cont}$ & $U(0,0.3)$ & & contamination \\
+$k_L$ & AGN $N(1.65,0.3)$ & dex & $\log\Lbol/\Lopt$ \\
+ & envelope $N(0.80,0.2)$ & & \\
+ & free $U(0.5,2.2)$ & & \\
+$\Delta\log M$ & AGN $N(0,0.3)$ & dex & virial minus true mass \\
+ & envelope $U(0.5,2)$ & & \\
+ & free $U(-0.5,2)$ & & \\
+\enddata
+\tablecomments{$U(a,b)$ is uniform and $N(m,s)$ Gaussian. DC: direct collapse; RC: runaway collisions. Fits to the \citet{Kokorev2024} data use $f_{\rm sel}\sim U(0.1,0.6)$.}
+\end{deluxetable*}
+
+\section{Inference} \label{sec:inference}
+\subsection{Likelihood}
+Each luminosity function point contributes a Gaussian term in $\log\Phi$ with its published asymmetric error and an added 0.15 dex in quadrature for cosmic variance and systematic effects. For points whose lower error reaches zero density, we use the logarithmic form above the measured value and a linear form below it, so that a low prediction is penalised by at most about $0.45$ in log-likelihood. The counts in the mass functions follow a Poisson distribution whose mean has a gamma-distributed scatter of 35 per cent, which allows for cosmic variance and for errors in the completeness. The halo mass term is Gaussian. The two data sets overlap partly in sky area, and we treat them as independent. Section~\ref{sec:robust} shows the effect of dropping either one.
+
+The predictions use fixed random numbers, so the likelihood is a smooth function of the parameters apart from a small sampling noise. Repeating the calculation with six independent sets of random histories changes the log-likelihood of good models by typically 0.1--0.7. We therefore repeated all baseline fits with a second set.
+
+\subsection{Evidence and posterior}
+We compute the evidence $Z$ and the posterior with the nested sampler \textsc{dynesty} \citep{Speagle2020}, using random-walk proposals with 300 live points for the baseline and 200 for the variants. We quote Bayes factors as $\lnB=\ln(Z_1/Z_2)$ and call $|\lnB|<1$ inconclusive and $|\lnB|>3$ strong \citep{KassRaftery1995}. All channels and engines have equal prior probability. As an independent check we sampled two baseline posteriors (Population III and direct collapse, AGN engine) with the ensemble sampler \textsc{emcee} \citep{ForemanMackey2013}, using 52 walkers started from prior draws and 5000 steps, of which we discard 2000. The remaining chains are 12 to 24 autocorrelation times long for each walker. All 13 medians agree with the nested-sampling values within 0.41 of the posterior standard deviation.
+
+\subsection{Validation} \label{sec:valid}
+We tested the unit components first. Continuous accretion at the Eddington rate reproduces the analytic mass growth, and the binned statistics agree with direct summation to $3\times10^{-4}$. We then built mock data sets. For each of the six combinations of channel and engine we drew three parameter sets from the posterior of the real data, predicted the observables with a halo realisation different from the one used in the fits, and added noise from the likelihood. All 18 mocks were fitted with their true model, and the first of each three with all six models (48 fits, 150 live points).
+
+Figure~\ref{fig:valid}(a) shows the evidence matrix. The true model has the highest evidence in only two of six cases, and the wrong channel is preferred over the true one, for the correct engine, by up to $\lnB=1.5$. In no mock does any pair of models differ by more than 2.4. With free accretion, data of the present quality therefore cannot identify the channel, even when the model is exactly right, and noise alone produces $|\lnB|$ of up to about 2. We use this as the threshold below which we do not interpret a preference.
+
+The 68 and 95 per cent intervals contain the true parameters in 57 and 90 per cent of the 234 cases (Figure~\ref{fig:valid}b). Our intervals are therefore slightly too narrow, by roughly a quarter for a Gaussian posterior. The shift of the ranks to high values is largest for $f_{\rm sel}$, whose true values cluster near the upper end of the prior because they were drawn from the posterior of the real data.
+
+\begin{figure*}
+\centering\includegraphics[width=0.95\textwidth]{figures/fig2_validation.pdf}
+\caption{Tests with simulated data. (a) Log-evidence relative to the best model when all six models are fitted to mock data drawn from the model in each row. Bold numbers mark the true model. (b) Cumulative distribution of the posterior rank of the true parameter values, over 13 parameters and 18 mock data sets. The grey line is the expectation for truths drawn from the prior. Our truths are draws from the posteriors of the real data, so the line is only a guide.}
+\label{fig:valid}
+\end{figure*}
+
+\section{Results} \label{sec:results}
+\subsection{All three channels fit the data} \label{sec:fits}
+Figure~\ref{fig:data} compares the posterior predictions with the data. Every combination of channel and engine reproduces the luminosity functions at the three redshifts and the two mass functions, with maximum log-likelihoods between \maxlRE\ and \maxlDE\ for 25 data values. The predictions of the three channels lie on top of one another where there are data. The largest common deviation is at $8.5<z<10.5$, where all models lie below the measured density at $\log\Lopt\geq43.75$ by about 0.5--0.8 dex. The errors there are large, but if the trend holds, LRDs disappear towards high redshift more slowly than any of our models allow.
+
+\begin{figure*}
+\centering\includegraphics[width=\textwidth]{figures/fig3_data.pdf}
+\caption{Posterior predictions (lines: medians; bands: 68 per cent) for the three seed channels, for the dusty AGN engine (top) and the envelope engine (bottom). Left three columns: optical luminosity functions of \citet{Rinaldi2026}. Open symbols are points whose published lower error reaches zero density. Right two columns: number of LRDs per mass bin in the samples of \citet{Taylor2026}, with Poisson error bars. The predictions include completeness.}
+\label{fig:data}
+\end{figure*}
+
+\subsection{Evidence} \label{sec:evidence}
+Table~\ref{tab:evidence} and Figure~\ref{fig:evidence} give the evidence. With the dusty AGN engine, direct collapse and Population III seeds are equally probable, $\lnB=\lnBbaseDPA$ in the baseline and \lnBrepDPA\ with the second set of random histories. With the envelope engine, direct collapse is preferred slightly, by \lnBbaseDPE\ and \lnBrepDPE. Neither value is strong. The numerical uncertainty of each $\lnB$ is about 0.25 from the sampler, and the difference between the two sets shows a further scatter of up to about 0.5 from the finite number of histories.
+
+Runaway collisions have a lower evidence than direct collapse, by \lnBbaseDRA\ (AGN) and \lnBbaseDRE\ (envelope), which is positive but not decisive evidence against them. This penalty comes from the halo mass. The runaway channel in our model has few seeding sites, so its black holes must live in numerous low-mass halos, with a mean $\log\Mh$ of \mhfiveRA\ at $z=5.5$. Without the halo mass measurement the difference becomes \lnBnohostDRA\ (AGN) and \lnBnohostDRE\ (envelope). The same happens if we replace the AGN-based halo mass with the one measured for LRDs alone \citep{ZhangC2026}: the differences are then \lnBhostlrdDRA\ and \lnBhostlrdDRE. The penalty also shrinks, to \lnBthrDRA\ and \lnBthrDRE, if the seeding thresholds are raised by 0.5 dex. We therefore do not regard runaway collisions as disfavoured in general.
+
+The data do not separate the two engines either. The largest difference in $\ln Z$ between the engines for the same channel is about 1, in favour of the envelope for direct collapse, and the free engine gives the same ranking of the channels.
+
+\begin{deluxetable*}{lrrrrrr}
+\tablecaption{Evidence for the seed channels \label{tab:evidence}}
+\tablehead{\colhead{} & \multicolumn{3}{c}{Dusty AGN} & \multicolumn{3}{c}{Black hole envelope} \\
+\colhead{Fit} & \colhead{$\ln Z_{\rm DC}$} & \colhead{$\Delta_{\rm PopIII}$} & \colhead{$\Delta_{\rm RC}$} & \colhead{$\ln Z_{\rm DC}$} & \colhead{$\Delta_{\rm PopIII}$} & \colhead{$\Delta_{\rm RC}$}}
+\startdata
+\input{tab_evidence}
+\enddata
+\tablecomments{$\Delta_i=\ln(Z_i/Z_{\rm DC})$, where DC is direct collapse and RC runaway collisions; negative values favour direct collapse. Sampler uncertainties are 0.16--0.27 on each $\ln Z$. $\ln Z_{\rm DC}$ can be compared between rows only if the rows use the same data and the same error model.}
+\end{deluxetable*}
+
+\begin{figure*}
+\centering\includegraphics[width=0.95\textwidth]{figures/fig4_evidence.pdf}
+\caption{Log-evidence of Population III and runaway seeds relative to direct collapse for the baseline and all variants. Points left of zero favour direct collapse. The grey band marks $|\lnB|<1$ and the dotted lines $|\lnB|=3$. Error bars are sampler uncertainties.}
+\label{fig:evidence}
+\end{figure*}
+
+\subsection{Accretion compensates for the seed mass} \label{sec:growth}
+The reason for this result is visible in the posteriors (Figure~\ref{fig:post}). The growth parameters move to absorb the seed mass. Population III seeds have slightly longer correlation times and spend more time above the Eddington rate: the LRD hosts in the model have been super-Eddington for a fraction \tsupeightPA\ of the time since seeding at $z=8$, compared with \tsupeightDA\ for direct collapse (AGN engine). Such fractions are modest because the scatter in accretion rate, combined with a long correlation time, produces a tail of black holes that grow fast, and LRDs sample that tail. Within the prior range of each channel the seed mass itself is only weakly constrained, and it correlates only weakly with any single growth parameter (correlation coefficients below 0.3 in absolute value, except $-0.4$ with $\mu$ for direct collapse in the envelope engine). The compensation is shared among several parameters.
+
+Figure~\ref{fig:derived} shows derived quantities. With the AGN engine, all channels grow mostly above the Eddington rate and end with $\log\Mbh\approx6.5$--6.7. With the envelope engine the true masses are about $\log\Mbh=5.5$--5.8 for the lighter seeds, and direct collapse stands apart: its LRDs have $\log\Mbh\approx\mbhfiveDE$, most of the mass is assembled below the Eddington rate (super-Eddington share \msupfiveDE\ against \msupfivePE\ for Population III seeds), and the seeds, with $\log M_{\rm seed}=\logmseedDE$, have grown by less than an order of magnitude. In this picture LRDs are nearly bare heavy seeds, as proposed by \citet{Sun2026}.
+
+\begin{figure*}
+\centering\includegraphics[width=0.95\textwidth]{figures/fig5_posterior.pdf}
+\caption{Marginal posteriors of ten parameters. Points are medians, and thick and thin lines are 68 and 95 per cent ranges. Filled symbols are for the dusty AGN engine and open symbols for the envelope engine. The seed mass ranges are those allowed by the priors of each channel.}
+\label{fig:post}
+\end{figure*}
+
+\begin{figure*}
+\centering\includegraphics[width=\textwidth]{figures/fig6_derived.pdf}
+\caption{Properties of model LRDs brighter than $\log\Lopt=43$: mean host halo mass, mean true black hole mass, share of the accreted mass that was gained above the Eddington rate, and fraction of the time since seeding spent above it. Filled symbols with solid lines are for the dusty AGN engine, open symbols with dotted lines for the envelope engine. The black diamond is the adopted halo mass measurement \citep{Lin2026}. Points are offset slightly in redshift for clarity.}
+\label{fig:derived}
+\end{figure*}
+
+\subsection{Seeds must be common} \label{sec:nseed}
+One property of the seeds is constrained in every fit: their number. The posterior of $p_{\rm seed}$, multiplied by the comoving density of halos above the seeding threshold, gives the density $n_{\rm seed}$ of seeds formed by $z=10$ ($z=15$ for Population III). For direct collapse we find $\log(n_{\rm seed}/{\rm Mpc}^{-3})=\nseedDA$ (AGN) and \nseedDE\ (envelope), with 95 per cent of the posterior above \nlowDA\ and \nlowDE. This follows from counting. The observed LRDs alone amount to about $2\times10^{-4}$\,Mpc$^{-3}$ at $z=5.5$, and only a fraction $f_{\rm duty}f_{\rm LRD}$ of all black holes is seen at any time. The bound does not depend on the Eddington limit: with accretion capped, the lower limits are \nlowDAedd\ and \nlowDEedd.
+
+Direct collapse triggered by a strong Lyman--Werner field alone is expected to yield at most about $10^{-4}$ seeds per Mpc$^3$, whereas models with rapid halo assembly or milder conditions reach $10^{-2}$ \citep[see the compilation in][]{OBrennan2025}. To test the rare case we repeated the fits with $n_{\rm seed}$ between $10^{-6}$ and $10^{-4}$\,Mpc$^{-3}$. The evidence falls by $\rareA$ and \rareE\ relative to the baseline direct-collapse fits. LRDs therefore rule out rare heavy seeds as the origin of the population, whatever their accretion history, and ``direct collapse'' in this paper means a channel in which heavy seeds are common.
+
+\subsection{What an accretion limit would add} \label{sec:cap}
+If super-Eddington accretion is the escape route for light seeds, closing it should restore the power of the data. We repeated the fits with an upper limit on $\dot m$ (Figure~\ref{fig:cap}). With all growth at or below the Eddington rate, direct collapse is preferred over Population III seeds by $\lnB=\lnBeddDPA$ (AGN) and \lnBeddDPE\ (envelope), and over runaway collisions by \lnBeddDRA\ and \lnBeddDRE. These values are decisive. Allowing twice the Eddington rate reduces the first pair to \lnBcaptwoDPA\ and \lnBcaptwoDPE, and four times to \lnBcapfourDPA\ and \lnBcapfourDPE.
+
+The preference therefore fades quickly. A maximum of about twice the Eddington rate, which slim discs exceed easily, is enough to reduce $\lnB$ by a factor of two to three, and at four times the Eddington rate it is no larger than the scatter found in the mock data (Section~\ref{sec:valid}). Whether LRDs point to heavy seeds thus depends on whether early black holes can accrete at a few times the Eddington rate for a small part of their lives.
+
+\begin{figure}
+\centering\includegraphics[width=\columnwidth]{figures/fig7_cap.pdf}
+\caption{Bayes factor between direct collapse and the two lighter channels as a function of the highest accretion rate allowed. Filled symbols are for the dusty AGN engine and open symbols for the envelope engine. The value at $10^{1.5}$ is the baseline.}
+\label{fig:cap}
+\end{figure}
+
+\subsection{Host halos} \label{sec:hosts}
+All models place LRDs in halos of $\log\Mh\approx9.4$--10 at $z=5.5$, more than an order of magnitude below the clustering-based value of 11.06 \citep{Lin2026} and closer to the weak clustering found by \citet{Carranza2025} and to the value of $\log\Mh=10.36^{+0.41}_{-0.70}$ that \citet{ZhangC2026} measure for spectroscopic LRDs alone at $5<z<6$ (converted from $h^{-1}\Msun$). The reason is demographic. To reach LRD number densities with a small active fraction and to keep $\Mbh/\Mh$ bounded, the fit prefers to populate the numerous halos near the threshold $M_{\rm on}$. More massive halos host LRDs in the model as well, but they are outnumbered. If the higher halo masses are confirmed for LRDs, a model in which black hole growth starts only in halos above about $10^{10.5}\,\Msun$, beyond our prior, would be needed.
+
+\subsection{Robustness} \label{sec:robust}
+The lower part of Table~\ref{tab:evidence} lists fits in which we drop one data set, replace the luminosity functions by those of \citet{Kokorev2024}, raise the added systematic errors (to 0.25 dex for the luminosity functions and 50 per cent for the mass function counts), raise the scatter of the virial masses to 0.5 dex and that of the luminosities to 0.4 dex, raise the halo mass thresholds for seeding by 0.5 dex, use the \citet{Watson2013} halo mass function, or replace the median halo accretion rate by the mean rate of \citet{Fakhouri2010}.
+
+Between Population III and direct-collapse seeds, $\lnB$ stays between \minDPA\ and \maxDPA\ for the AGN engine and between \minDPE\ and \maxDPE\ for the envelope engine. It changes sign for the AGN engine, so the data have no preference there. For the envelope engine it nearly always favours direct collapse, but never strongly. Runaway collisions are disfavoured in most fits, though not when the halo mass or the seeding threshold changes (Section~\ref{sec:evidence}). No variant with free accretion separates the channels at $|\lnB|>\maxabs$. The choice of accretion limit matters more than all the others combined.
+
+\section{Which measurements would separate the channels?} \label{sec:forecast}
+We use the posteriors to ask which future data would add information. For a proposed measurement we draw mock results from the posterior predictive distribution of one channel and compute the change in $\lnB$ against another channel, averaged over 1500 mock results. The predictive density of each model is averaged over 2500 posterior samples, leaving out the sample that generated the mock. Using subsets of a quarter or a half of these samples changes the averages by less than 0.5 for single measurements and by about 10 per cent for the combination. We consider counts at $10<z<12$ with $\log\Lopt>43.25$ in three survey areas with 50 per cent completeness; mass functions that reach $\log M_{\rm vir}=4.5$ at $z\approx5$ (500\,arcmin$^2$) and 5 at $z\approx8$ (2000\,arcmin$^2$) with 30 per cent completeness; the mean host halo mass at $z=5.5$ to 0.15 dex and at $z=8$ to 0.2 dex; and the mean $\log\dot m$ of LRDs to 0.1 dex, for instance from accretion-disc or envelope modelling. The counts carry a further 20 per cent scatter.
+
+Figure~\ref{fig:forecast} shows the result. Counts at $z>10$ add almost nothing, $\lnB<0.5$ even for 10,000\,arcmin$^2$, because the posterior predictions of the channels overlap. This disagrees with the common expectation that abundance at the highest redshifts is the most direct test of seeding. That expectation holds only when the accretion history is fixed. Halo masses separate the runaway channel from the others but not Population III from direct collapse. Mass functions below $10^{6.5}\,\Msun$ yield 1--2 units of $\lnB$ if LRDs are envelopes, because the masses of direct-collapse descendants then lie just above the seed mass, and less than 0.5 if they are dusty AGN. A measurement of the accretion rate is the strongest single test in the envelope case, with an average gain in $\lnB$ over Population III seeds of \accDPE\ when direct collapse is true. In combination these measurements separate direct collapse from either other channel with $\lnB>3$ in 65--79 per cent of mock surveys for the envelope engine, but for the dusty AGN engine Population III and direct-collapse seeds remain hard to separate (average gain below 2).
+
+\begin{figure*}
+\centering\includegraphics[width=0.95\textwidth]{figures/fig8_forecast.pdf}
+\caption{Average gain in $\lnB$ from possible future measurements, for each pair of channels. Each point is the mean of the two cases in which one or the other channel of the pair is true. The dotted line marks $\lnB=3$.}
+\label{fig:forecast}
+\end{figure*}
+
+\section{Discussion} \label{sec:discussion}
+\subsection{Comparison with previous work}
+Table~\ref{tab:lit} places our results beside earlier ones. \citet{Jeon2026} and \citet{Taylor2026} conclude that heavy seeds or super-Eddington growth are needed. Our Eddington-limited fits agree with this, and quantify it. We differ in the next step. Once light seeds may accrete above the Eddington rate with a scatter and a correlation time that are free, they do not necessarily overproduce LRDs, because the occupation fraction, duty cycle and LRD fraction adjust. The overproduction found by \citet{Jeon2026} applies to their particular accretion prescription.
+
+\citet{Urrutia2026} reached a sharper result with a model of merger-driven growth inside envelopes, fitted jointly to quasars and LRDs. They also find that super-Eddington growth erases the memory of the seed mass, that LRDs require common seeds, and that seeds as rare as those of Lyman--Werner collapse are excluded. Our Section~\ref{sec:nseed} confirms the last two points with a different growth model, different data and the dusty AGN interpretation as well. They further disfavour common seeds above $10^5\,\Msun$, a result that rests on envelopes shining at the Eddington luminosity and on the faint end of their optical luminosity function. Our model, which lets the accretion rate of LRDs vary, does not reproduce this preference for light seeds. The seed mass remains model dependent where the seed number is not.
+
+\citet{Bhatt2026} fitted individual objects and found degenerate mass functions for light, heavy and primordial seeds at $7.5\leq z\leq9.5$. We reach a similar conclusion from the population statistics of LRDs, with an explicit treatment of completeness, for a different set of channels, and for two interpretations of LRDs. They expect differences at the massive end, $\Mbh\geq10^{8.5}\,\Msun$, that present LRD samples barely reach. \citet{Umeda2026} modelled LRD demographics with envelopes and found accretion near half the Eddington rate, which is within the range that our envelope fits allow for direct-collapse seeds.
+
+\citet{Pacucci2025} proposed LRDs as nurseries of runaway collisions. Our runaway channel, with sites in $10^{8.5}\,\Msun$ halos, is penalised only through the halo mass. Collisions that take place in more massive systems, which the compact sizes of LRDs may indicate, would avoid the penalty.
+
+\begin{deluxetable*}{p{3.4cm}p{3.6cm}p{4.4cm}p{4.6cm}}
+\tablecaption{Comparison with related studies \label{tab:lit}}
+\tablehead{\colhead{Study} & \colhead{Channels} & \colhead{Data used} & \colhead{Conclusion on seeds}}
+\startdata
+\citet{Jeon2026} & light, direct collapse & LRD counts and mass functions & heavy seeds match; (super-)Eddington light seeds overproduce at $z\sim5$ \\
+\citet{Taylor2026} & light, heavy (growth argument) & broad-line LRD mass function, $7<z<9.5$ & heavy seeds or super-Eddington growth \\
+\citet{Bhatt2026} & light, heavy, primordial & 39 individual quasars and AGN & mass functions degenerate at $10^{6.5}$--$10^{8}\,\Msun$ \\
+\citet{Urrutia2026} & seeds of any mass and abundance & quasar masses, LRD counts, sizes and luminosity functions & seeds must be common; Pop III allowed, seeds above $10^5\,\Msun$ disfavoured \\
+\citet{Sun2026} & supermassive stars & LRD masses in the black hole star picture & masses match single supermassive stars \\
+\citet{Pacucci2025} & runaway collisions & LRD compactness & LRDs as collision sites \\
+This work & Pop III, direct collapse, runaway & LRD luminosity functions, mass functions, halo mass; two engines & seeds must be common; Pop III and direct collapse not separable if super-Eddington growth is free; direct collapse if growth is Eddington-limited \\
+\enddata
+\end{deluxetable*}
+
+\subsection{What the constraint means}
+The data constrain a combination of seed mass and growth. In practice this can be read in either direction. If independent evidence shows that early black holes rarely exceed the Eddington rate, our results favour direct collapse whatever the nature of LRDs. If super-Eddington growth is common, as simulations with episodic accretion suggest \citep{Trinca2026}, LRD demographics do not distinguish the channels. The missing information is therefore about accretion rather than about more or higher-redshift LRDs.
+
+Resolving the nature of LRDs would help indirectly. It does not change the ranking of the channels with present data, but it decides whether masses near the seed mass are within reach. The direct mass measurement of \citet{Juodzbalis2026} supports the virial scale in one object. If that holds for the population, low-mass objects would have to be found below $10^6\,\Msun$ to test seeds, and the gravitational waves from mergers would be the more promising route \citep{Volonteri2026}.
+
+\subsection{Limitations} \label{sec:limits}
+The model is deliberately simple. (i) Halos grow along smooth median histories with a scatter in the rate, not along merger trees, and black hole mergers are neglected. Mergers of several seeds in one halo would favour channels with many sites. (ii) The three channels are fitted one at a time, whereas nature may mix them. (iii) Accretion statistics do not depend on halo mass or redshift apart from the threshold $M_{\rm on}$. (iv) The seed formation efficiency $p_{\rm seed}$ is a free constant, with no explicit dependence on metallicity or the Lyman--Werner background. (v) $f_{\rm LRD}$ is constant, so an evolving LRD phase is not included, and the model's shortfall at $z\approx9.5$ could reflect this. (vi) The data sets share some fields, and the mass function counts are fractional. (vii) The likelihood has sampling noise that contributes a few tenths to $\lnB$. (viii) The seed densities of Section~\ref{sec:nseed} assume one probability per site at all epochs. (ix) The evidence depends on the prior volume, and different priors on accretion are different hypotheses, as the Eddington-limited case shows. (x) The data values come from tables in the arXiv versions of the source papers. None of these points can turn $|\lnB|\lesssim2$ into a detection, but (i) to (iii) could change the \emph{relative} evidence by an amount we have not quantified.
+
+\section{Conclusions} \label{sec:conclusions}
+We fitted Little Red Dot luminosity functions at $4.5<z<10.5$, black hole mass functions at $3.5<z<9.5$ and a host halo mass with one growth model for three seed channels, under two interpretations of the LRD phenomenon.
+\begin{enumerate}
+\item All three channels reproduce the data. Population III and direct-collapse seeds have equal evidence if LRDs are dusty AGN ($\lnB=\lnBbaseDPA$) and nearly equal evidence if they are black hole envelopes (\lnBbaseDPE\ in favour of direct collapse).
+\item Runaway collisions are mildly disfavoured (\lnBbaseDRA\ and \lnBbaseDRE), but only through the measured host halo mass and our choice of threshold for cluster formation.
+\item The degeneracy is caused by super-Eddington accretion. If accretion never exceeds the Eddington rate, direct collapse is preferred over Population III seeds by $\lnB\approx10$ for both interpretations, but the preference is gone once four times that rate is allowed.
+\item If LRDs are envelopes around direct-collapse black holes, they are close to bare seeds, with $\log\Mbh\approx6$ and growth mostly below the Eddington rate.
+\item Seeds must be common: more than about $10^{-2.3}$ per comoving Mpc$^3$ for direct collapse. Heavy seeds as rare as predicted for Lyman--Werner-driven collapse are ruled out for the LRD population.
+\item Colour selection tested against archival spectra has a purity of 0.30--0.75 and a completeness of 0.59--0.90, depending on redshift and on the definition of a V-shaped spectrum.
+\item More counts at $z>10$ will not identify the seeds. Accretion rates, mass functions below $10^{6.5}\,\Msun$ and host halo masses carry the information, and even together they may not separate Population III from direct-collapse seeds if LRDs are dusty AGN.
+\end{enumerate}
+
+\begin{acknowledgments}
+[Funding and personal acknowledgements to be completed.] The spectra and photometry used in Section~\ref{sec:calib} were retrieved from the DAWN JWST Archive (DJA), an initiative of the Cosmic Dawn Center. The analysis code, the figures and the text were prepared with the assistance of Claude (Anthropic); the author is responsible for the content.
+\end{acknowledgments}
+
+\section*{Data availability}
+The input data are published in the cited papers. The spectroscopic table is available from Zenodo (doi:10.5281/zenodo.15472354). The model code, the numerical results and the scripts that make every figure and table accompany this submission [permanent repository to be completed].
+
+\software{\textsc{colossus} \citep{Diemer2018}, \textsc{dynesty} \citep{Speagle2020}, \textsc{emcee} \citep{ForemanMackey2013}, \textsc{numba} \citep{Lam2015}, NumPy, SciPy, Matplotlib}
+
+\bibliography{references}
+\bibliographystyle{aasjournal}
+\end{document}
